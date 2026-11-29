@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#183b2c">
+  <title>خيمة أجدادي</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="top">
+      <span class="brand" id="restaurant-name">خيمة أجدادي</span>
+      <a class="top-link" href="admin.html">لوحة الإدارة</a>
+    </div>
+    <div class="hero-inner">
+      <p class="eyebrow">نكهة الأصالة</p>
+      <h1>من مطبخ أجدادنا<br>إلى مائدتك</h1>
+      <p class="hero-sub">أطباق تقليدية تُحضّر بمحبة — اطلب مباشرة من طاولتك.</p>
+      <a class="btn" href="#menu">استكشف القائمة</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="menu" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">قائمة الطعام</p>
+          <h2>ماذا تشتهي اليوم؟</h2>
+        </div>
+        <button id="open-cart-btn" class="btn secondary" type="button">السلة (<span id="header-cart-count">0</span>)</button>
+      </div>
+      <div id="categories" class="chips"></div>
+      <div id="menu-grid" class="menu-grid"><p class="muted">جارٍ تحميل القائمة...</p></div>
+    </section>
+  </main>
+
+  <div id="floating-cart" class="floating-cart hidden" role="button" tabindex="0">
+    <span>🛒 عرض السلة وإتمام الطلب (<strong id="cart-count-text">0</strong>)</span>
+    <strong id="cart-total-text">0 دج</strong>
+  </div>
+
+  <div id="cart-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="row-between">
+        <h2 style="margin:0">سلة طلبك</h2>
+        <button id="close-cart-btn" class="btn secondary sm" type="button">إغلاق ✕</button>
+      </div>
+      <div id="cart-items" style="margin-top:10px"></div>
+      <div id="pairing-suggestion" class="pairing-box hidden"></div>
+
+      <div id="order-form-wrap">
+        <div class="row-between" style="margin:12px 0;font-size:1.1rem">
+          <strong>المجموع الكلي:</strong>
+          <strong id="cart-total" style="color:var(--green)">0 دج</strong>
+        </div>
+        <form id="order-form">
+          <label>الاسم الكامل
+            <input id="cust-name" type="text" required minlength="2" maxlength="80" placeholder="أدخل اسمك هنا">
+          </label>
+          <label>رقم الطاولة
+            <select id="cust-table" required>
+              <option value="">جارٍ تحميل الطاولات...</option>
+            </select>
+          </label>
+          <p id="order-msg" class="msg-err"></p>
+          <button id="submit-order-btn" class="btn primary-green" style="width:100%" type="submit">إرسال الطلب للمطبخ</button>
+        </form>
+      </div>
+
+      <div id="order-success" class="hidden" style="text-align:center;padding:16px 0">
+        <h3 style="color:var(--ok);margin:0 0 8px">✅ تم إرسال طلبك بنجاح!</h3>
+        <p>رقم الطلب: <strong id="order-success-number"></strong></p>
+        <p>المبلغ الإجمالي: <strong id="order-success-total"></strong></p>
+        <p class="muted">وصل طلبك إلى المطبخ والنادل الآن وسيتم تحضيره فورًا.</p>
+        <button id="new-order-btn" class="btn" type="button">طلب جديد</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  <footer><span id="footer-name">خيمة أجدادي</span> · <span id="restaurant-city">بوسعادة</span></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>
